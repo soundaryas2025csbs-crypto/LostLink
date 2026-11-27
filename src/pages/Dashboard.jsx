@@ -1,4 +1,3 @@
-import React from 'react'
 import StatsCard from '../components/StatsCard'
 import ItemCard from '../components/ItemCard'
 

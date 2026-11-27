@@ -1,14 +1,14 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
 
 const Navbar = () => {
   return (
-    <nav className="navbar">
-      <h2 className="logo">LostLink</h2>
+    <header className="navbar">
+      <Link className="logo" to="/">LostLink</Link>
 
       <div className="profile">
         Welcome, User
       </div>
-    </nav>
+    </header>
   )
 }
 

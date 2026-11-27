@@ -8,12 +8,12 @@
 
 body {
   font-family: "Segoe UI", sans-serif;
-  background: #071c16;
-  color: #e5f5ed;
+  background: #f4f6fb;
+  color: #243650;
 }
 
 ::selection {
-  background: #10b981;
+  background: #315b9a;
   color: white;
 }
 
@@ -22,10 +22,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #10b981;
+  background: #8da6ca;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #071c16;
+  background: #e8edf5;
 }

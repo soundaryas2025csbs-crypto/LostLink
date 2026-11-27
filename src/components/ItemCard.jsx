@@ -1,5 +1,3 @@
-import React from 'react'
-
 const ItemCard = ({ name, location, date, status }) => {
   return (
     <div className="item-card">
