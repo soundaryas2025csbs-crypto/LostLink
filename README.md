@@ -1,16 +1,28 @@
-# React + Vite
+# LostLink Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run the project
 
-Currently, two official plugins are available:
+Install dependencies and run the frontend and API in separate terminals:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run server
+```
 
-## React Compiler
+In a second terminal, start the frontend:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The Express API listens on port `3000` and provides `GET /api/health`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API configuration
+
+The Axios client allows only the domains listed in `VITE_API_ALLOWED_DOMAINS`.
+By default, it allows `localhost` and `127.0.0.1` for the local API. Set
+`VITE_API_BASE_URL` to the API origin and `VITE_API_ALLOWED_DOMAINS` to a
+comma-separated list of trusted hostnames when using a different API.
+
+Set `FRONTEND_ORIGIN` on the server if the frontend is served from an origin
+other than `http://localhost:5173`.

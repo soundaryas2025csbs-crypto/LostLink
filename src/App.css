@@ -245,6 +245,34 @@
   color: #142d57;
 }
 
+.error-boundary {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.error-boundary h1 {
+  color: #142d57;
+}
+
+.error-boundary p {
+  color: #52627a;
+}
+
+.error-boundary button {
+  justify-self: center;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #142d57;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+}
+
 @media (max-width: 900px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
