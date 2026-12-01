@@ -1,7 +1,18 @@
+import { useEffect, useState } from 'react'
 import StatsCard from '../components/StatsCard'
-import ItemCard from '../components/ItemCard'
+import ReportList from '../components/ReportList'
+import { getReports } from '../lib/reports'
 
 const Dashboard = () => {
+  const [reports, setReports] = useState([])
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    getReports()
+      .then(setReports)
+      .catch(() => setError('Could not load dashboard reports. Check that the API is running.'))
+  }, [])
+
   return (
     <div>
 
@@ -13,43 +24,17 @@ const Dashboard = () => {
 
       <div className="stats-grid">
 
-        <StatsCard title="Lost Items" count={25} />
-
-        <StatsCard title="Found Items" count={18} />
-
-        <StatsCard title="Recovered Items" count={12} />
-
-        <StatsCard title="Pending Reports" count={6} />
+        <StatsCard title="Lost Items" count={reports.filter((report) => report.type === 'Lost').length} />
+        <StatsCard title="Found Items" count={reports.filter((report) => report.type === 'Found').length} />
+        <StatsCard title="Total Reports" count={reports.length} />
+        <StatsCard title="Recent Reports" count={reports.slice(0, 5).length} />
 
       </div>
 
       <h3 className="section-heading">Recent Reports</h3>
 
-      <div className="item-grid">
-
-        <ItemCard
-          name="Black Wallet"
-          location="College Library"
-          date="26 November 2026"
-          status="Lost"
-        />
-
-        <ItemCard
-          name="Blue Water Bottle"
-          location="Canteen"
-          date="25 November 2026"
-          status="Found"
-        />
-
-        <ItemCard
-          name="Wireless Earbuds"
-          location="Classroom"
-          date="24 November 2026"
-          status="Lost"
-        />
-
-      </div>
-
+      {error && <p className="api-error" role="alert">{error}</p>}
+      {!error && <ReportList />}
     </div>
   )
 }

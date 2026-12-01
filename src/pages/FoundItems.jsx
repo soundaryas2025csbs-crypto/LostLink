@@ -1,4 +1,4 @@
-import ItemCard from '../components/ItemCard'
+import ReportList from '../components/ReportList'
 
 const FoundItems = () => {
   return (
@@ -10,31 +10,7 @@ const FoundItems = () => {
         Browse items recently found by other users.
       </p>
 
-      <div className="item-grid">
-
-        <ItemCard
-          name="Blue Water Bottle"
-          location="College Canteen"
-          date="26 November 2026"
-          status="Found"
-        />
-
-        <ItemCard
-          name="Black Backpack"
-          location="Library"
-          date="25 November 2026"
-          status="Found"
-        />
-
-        <ItemCard
-          name="Wireless Earbuds"
-          location="Classroom"
-          date="24 November 2026"
-          status="Found"
-        />
-
-      </div>
-
+      <ReportList type="Found" />
     </div>
   )
 }

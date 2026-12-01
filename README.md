@@ -2,20 +2,26 @@
 
 ## Run the project
 
-Install dependencies and run the frontend and API in separate terminals:
+Run MongoDB first. Install dependencies and run the API in a terminal:
 
 ```sh
+cd backend
 npm install
-npm run server
+npm start
 ```
 
-In a second terminal, start the frontend:
+In a second terminal, install and start the frontend:
 
 ```sh
+cd frontend
+npm install
 npm run dev
 ```
 
-The Express API listens on port `3000` and provides `GET /api/health`.
+The Express API listens on port `3000`. Reports are stored in the `lostlink`
+MongoDB database and can be created from **Report an Item**, browsed under
+**Lost Items** and **Found Items**, and edited or deleted under **My Reports**.
+See [the backend README](../backend/README.md) for Postman requests.
 
 ## API configuration
 

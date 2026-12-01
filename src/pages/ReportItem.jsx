@@ -1,10 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { reportSchema } from '../validation/reportSchema'
+import { createReport, getReport, updateReport } from '../lib/reports'
 
 const ReportItem = () => {
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
+  const reportId = searchParams.get('id')
   const {
     register,
     handleSubmit,
@@ -22,14 +29,35 @@ const ReportItem = () => {
     }
   })
 
-  const onSubmit = () => {
-    reset()
-    setSubmitted(true)
+  useEffect(() => {
+    if (!reportId) return
+
+    getReport(reportId)
+      .then((report) => reset(report))
+      .catch(() => setError('Could not load this report for editing.'))
+  }, [reportId, reset])
+
+  const onSubmit = async (report) => {
+    setSaving(true)
+    setError('')
+    try {
+      if (reportId) {
+        await updateReport(reportId, report)
+      } else {
+        await createReport(report)
+      }
+      setSubmitted(true)
+      if (!reportId) reset()
+    } catch (requestError) {
+      setError(requestError.response?.data?.error || 'Could not save the report. Check that the API and database are running.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
     <div>
-      <h2 className="page-title">Report an Item</h2>
+      <h2 className="page-title">{reportId ? 'Edit Report' : 'Report an Item'}</h2>
       <p className="page-description">
         Report a lost or found item here.
       </p>
@@ -39,6 +67,7 @@ const ReportItem = () => {
           Your item report was submitted successfully.
         </p>
       )}
+      {error && <p className="api-error" role="alert">{error}</p>}
 
       <form
         onSubmit={handleSubmit(onSubmit)}
@@ -128,7 +157,14 @@ const ReportItem = () => {
           {errors.contact?.message}
         </p>
 
-        <button type="submit">Submit Report</button>
+        <button type="submit" disabled={saving}>
+          {saving ? 'Saving...' : reportId ? 'Save Changes' : 'Submit Report'}
+        </button>
+        {reportId && (
+          <button className="secondary-button" type="button" onClick={() => navigate('/my-reports')}>
+            Cancel
+          </button>
+        )}
       </form>
     </div>
   )

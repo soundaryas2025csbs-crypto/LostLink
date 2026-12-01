@@ -1,6 +1,25 @@
-import ItemCard from '../components/ItemCard'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import ReportList from '../components/ReportList'
+import { deleteReport } from '../lib/reports'
 
 const MyReports = () => {
+  const navigate = useNavigate()
+  const [error, setError] = useState('')
+
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this report?')) return false
+    try {
+      await deleteReport(id)
+      setError('')
+      return true
+    } catch (requestError) {
+      const message = requestError.response?.data?.error || 'Could not delete the report.'
+      setError(message)
+      throw new Error(message, { cause: requestError })
+    }
+  }
+
   return (
     <div>
 
@@ -10,24 +29,12 @@ const MyReports = () => {
         View and manage your reported items.
       </p>
 
-      <div className="item-grid">
-
-        <ItemCard
-          name="Black Wallet"
-          location="College Library"
-          date="26 November 2026"
-          status="Lost"
-        />
-
-        <ItemCard
-          name="Blue Water Bottle"
-          location="College Canteen"
-          date="25 November 2026"
-          status="Found"
-        />
-
-      </div>
-
+      {error && <p className="api-error" role="alert">{error}</p>}
+      <ReportList
+        editable
+        onEdit={(id) => navigate(`/report-item?id=${encodeURIComponent(id)}`)}
+        onDelete={handleDelete}
+      />
     </div>
   )
 }

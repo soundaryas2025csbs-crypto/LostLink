@@ -1,4 +1,4 @@
-import ItemCard from '../components/ItemCard'
+import ReportList from '../components/ReportList'
 
 const LostItems = () => {
   return (
@@ -10,31 +10,7 @@ const LostItems = () => {
         Browse items reported as lost by users.
       </p>
 
-      <div className="item-grid">
-
-        <ItemCard
-          name="Black Wallet"
-          location="College Library"
-          date="26 November 2026"
-          status="Lost"
-        />
-
-        <ItemCard
-          name="Smart Watch"
-          location="College Ground"
-          date="25 November 2026"
-          status="Lost"
-        />
-
-        <ItemCard
-          name="Student ID Card"
-          location="Computer Lab"
-          date="24 November 2026"
-          status="Lost"
-        />
-
-      </div>
-
+      <ReportList type="Lost" />
     </div>
   )
 }
